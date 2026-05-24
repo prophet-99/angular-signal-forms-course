@@ -1,0 +1,10 @@
+<div
+  class="rounded-lg border px-4 py-3 text-sm font-medium shadow-sm"
+  [ngClass]="{
+    'border-green-200 bg-green-50 text-green-700': type() === 'success',
+    'border-red-200 bg-red-50 text-red-700': type() === 'error',
+  }"
+  role="status"
+>
+  {{ message() }}
+</div>
