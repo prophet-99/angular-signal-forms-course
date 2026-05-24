@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { NgClass } from '@angular/common';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { finalize } from 'rxjs';
 
 import { Toast, ToastType } from '@/components/toast/toast';
@@ -15,7 +15,6 @@ interface ToastConfig {
   selector: 'app-basic-form',
   imports: [NgClass, ReactiveFormsModule, Toast],
   templateUrl: './basic-form.html',
-  styleUrl: './basic-form.css',
 })
 export class BasicForm {
   private readonly formBuilder = inject(FormBuilder);
@@ -23,7 +22,6 @@ export class BasicForm {
 
   protected isLoading = signal(false);
   protected toastConfig = signal<ToastConfig | null>(null);
-
   protected readonly authForm = this.formBuilder.group({
     username: ['', [Validators.required, Validators.minLength(4)]],
     password: ['', [Validators.required]],
@@ -38,8 +36,9 @@ export class BasicForm {
     this.isLoading.set(true);
     this.toastConfig.set(null);
 
+    const { username, password } = this.authForm.value;
     this.mockAuth
-      .login(true)
+      .login({ success: true, username, password })
       .pipe(finalize(() => this.isLoading.set(false)))
       .subscribe((response) => {
         this.toastConfig.set({

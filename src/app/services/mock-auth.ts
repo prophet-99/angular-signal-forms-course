@@ -10,7 +10,11 @@ export interface MockAuthResponse {
   providedIn: 'root',
 })
 export class MockAuth {
-  login(success: boolean): Observable<MockAuthResponse> {
-    return of({ success }).pipe(delay(3000));
+  login(params: {
+    success: boolean;
+    username?: string | null;
+    password?: string | null;
+  }): Observable<MockAuthResponse> {
+    return of({ success: params.success }).pipe(delay(3000));
   }
 }
