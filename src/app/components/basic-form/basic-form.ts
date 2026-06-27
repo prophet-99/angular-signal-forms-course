@@ -23,7 +23,8 @@ export class BasicForm {
   protected isLoading = signal(false);
   protected toastConfig = signal<ToastConfig | null>(null);
   protected readonly authForm = this.formBuilder.group({
-    username: ['', [Validators.required, Validators.minLength(4)]],
+    // FormGroup
+    username: ['', [Validators.required, Validators.minLength(4)]], // FormControl
     password: ['', [Validators.required]],
   });
 

@@ -7,7 +7,6 @@ export type ToastType = 'success' | 'error';
   selector: 'app-toast',
   imports: [NgClass],
   templateUrl: './toast.html',
-  styleUrl: './toast.css',
 })
 export class Toast {
   readonly message = input.required<string>();
