@@ -1,59 +1,48 @@
-# AngularSignalsFormsCourse
+<p align="center">
+  <img src="public/logo.png" alt="Prophet Code logo" width="180" />
+</p>
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.0.0-rc.1.
+# Angular Signals Forms Course
 
-## Development server
+Proyecto del curso **Angular Signals Forms Course**, enfocado en construir formularios con Angular, signals y APIs modernas de formularios.
 
-To start a local development server, run:
+## Requisitos
 
-```bash
-ng serve
-```
+- Node.js compatible con Angular CLI 22.
+- pnpm 10 o superior.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Instalacion
 
 ```bash
-ng generate component component-name
+pnpm install
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Scripts
 
 ```bash
-ng generate --help
+pnpm start
 ```
 
-## Building
-
-To build the project run:
+Inicia el servidor de desarrollo en `http://localhost:4200/`.
 
 ```bash
-ng build
+pnpm build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Compila la aplicacion para produccion.
 
 ```bash
-ng test
+pnpm test
 ```
 
-## Running end-to-end tests
+Ejecuta las pruebas unitarias.
 
-For end-to-end (e2e) testing, run:
+## Flujo de ramas
 
-```bash
-ng e2e
-```
+La rama `main` contiene la base comun del curso. Cada rama del repositorio representa un modulo o estado especifico del curso, por lo que las ramas futuras deben crearse desde `main` actualizado para heredar esta documentacion y los assets compartidos.
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Estructura principal
 
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- `src/app`: componentes, rutas y servicios de la aplicacion.
+- `public`: assets estaticos disponibles para la aplicacion y la documentacion.
+- `package.json`: scripts y dependencias del proyecto.
